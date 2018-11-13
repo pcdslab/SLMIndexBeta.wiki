@@ -66,5 +66,5 @@ You will need Eclipse C/C++ IDE and MinGW GCC/G++ to build a SLM-Index compatibl
 5. The num_threads paramter controls the number of threads that can be used for indexing. The querying is restricted to 1 core.
 6. The key-value sort for SLM Ion Index construction is handled by libdivsufsort. Please enable OpenMP when building libdivsufsort to enable parallel sort operation.
 
-# Please cite us if you use our work
+# Contact
 For queries about SLM-Index Beta v0.7 (Comet), please contact: fsaeed@fiu.edu or mhaseeb@fiu.edu. Thank you
