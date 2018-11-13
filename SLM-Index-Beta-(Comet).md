@@ -2,9 +2,8 @@ Welcome to the SLMIndexBeta wiki!
 
 This wiki contains detailed information on how to use SLM-Index Beta. 
 
-# Disclaimer
-This is the beta implementation of SLM-Index and does not contain full features. The purpose of this implementation is to demonstrate the integratability of SLM-Index as well as benchmark its memory footprint and query speed.
-
+# Important
+This is the beta implementation of SLM-Index and does not contain full features. The purpose of this implementation is to demonstrate the integratability of SLM-Index as well as to benchmark SLM-Index memory footprint and query speed.
 
 # What do you need?
 1. make
@@ -27,13 +26,13 @@ Assuming /lds is the path to libdivsufsort home,
 ### Windows
 You will need Eclipse C/C++ IDE and MinGW GCC/G++ to build a SLM-Index compatible libdivsufsort.
 1. open Windows Powershell
-2. Navigate to <lds> and execute `mkdir build`
-3. Navigate to <lds> and execute `cmake -DCMAKE_BUILD_TYPE="Release" -DCMAKE_INSTALL_PREFIX="../../" -G "Eclipse CDT4 - MinGW Makefiles" ..`
+2. Navigate to /lds and execute `mkdir build` and then `cd build`
+3. Navigate to /lds and execute `cmake -DCMAKE_BUILD_TYPE="Release" -DCMAKE_INSTALL_PREFIX="../../" -G "Eclipse CDT4 - MinGW Makefiles" ..`
 4. Open Eclipse, right click anywhere in the "Project Explorer" and "Import".
-5. Put the path to <lds>/build and import the project.
+5. Put the path to /lds/build and import the project.
 6. Right click on the project and build the project.
 7. Copy the built lib/libdivsufsort.dll.a and paste as /slmindexbeta/CometSearch/libdivsufsort/Windows/libdivsufsort.a
-8. Also copy the include/lfs.h, config.h and divsufsort.h to <slmindexbeta>/CometSearch/libdivsufsort/Windows 
+8. Also copy the include/lfs.h, config.h and divsufsort.h to /slmindexbeta/CometSearch/libdivsufsort/Windows 
 
 # How to build SLM-Index Beta
 1. Open the Cygwin shell or Git Bash shell.
@@ -61,9 +60,11 @@ You will need Eclipse C/C++ IDE and MinGW GCC/G++ to build a SLM-Index compatibl
 
 ### Note: 
 1. If capacity is smaller than the number of modified peptides generated from the normal peptides, SLM-Index Beta will exit and throw a error message for the user to either increase the capacity or reduce the number/types of modifications to be added.
-2. The max fragment charge: 3
-3. Max digestion mass: 65kDa
-4. The num_threads paramter controls the number of threads that can be used for indexing. The querying is restricted to 1 core.
+2. If the set capacity is greater than the spectra/peptides in the index, the extra memory will automatically be released while construction of index.
+3. The max fragment charge: 3
+4. Max digestion mass: 65kDa
+5. The num_threads paramter controls the number of threads that can be used for indexing. The querying is restricted to 1 core.
+6. The key-value sort for SLM Ion Index construction is handled by libdivsufsort. Please enable OpenMP when building libdivsufsort to enable parallel sort operation.
 
 # Please cite us if you use our work
-For queries about SLM-Index Beta v0.7 (Comet), please contact: fsaeed@fiu.edu or mhaseeb@fiu.edu. Thanks
+For queries about SLM-Index Beta v0.7 (Comet), please contact: fsaeed@fiu.edu or mhaseeb@fiu.edu. Thank you
