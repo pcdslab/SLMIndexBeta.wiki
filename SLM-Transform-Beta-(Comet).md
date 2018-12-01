@@ -1,4 +1,4 @@
-Welcome to the SLMIndexBeta wiki! 
+Welcome to the SLM-Transform (beta) wiki! 
 
 This wiki contains detailed information on how to use SLM-Index Beta. 
 
